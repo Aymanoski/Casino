@@ -77,10 +77,10 @@ export function AdminQuizSettingsView() {
   const applyWindowPreset = (preset: 'open' | 'upcoming' | 'closed') => {
     const now = Date.now();
     let sMs = now - 48 * 3600_000;
-    let eMs = now + 5 * 24 * 3600_000;
+    let eMs = now + 30 * 24 * 3600_000;
     if (preset === 'upcoming') {
       sMs = now + 2 * 3600_000;
-      eMs = now + 5 * 24 * 3600_000;
+      eMs = now + 30 * 24 * 3600_000;
     } else if (preset === 'closed') {
       sMs = now - 5 * 24 * 3600_000;
       eMs = now - 60 * 60_000;

@@ -40,6 +40,7 @@ import type {
 import {
   createSeedSnapshot,
   createSeedSnapshotAsync,
+  refreshExpiredDemoQuizWindow,
   SEED_VERSION,
   type CreateSeedOptions,
 } from '@/lib/seed';
@@ -662,6 +663,14 @@ async function ensureInitialized(): Promise<DatabaseSnapshot> {
       try {
         const existing = await withTimeout(readFullSnapshotFromIDB(), 3000);
         if (existing) {
+          // Demo pitch: re-open a quiz window that simply expired in this browser.
+          const refreshedQuiz = refreshExpiredDemoQuizWindow(
+            existing.settings.quiz,
+            existing.auditEntries
+          );
+          if (refreshedQuiz) {
+            existing.settings = { ...existing.settings, quiz: refreshedQuiz };
+          }
           memorySnapshot = existing;
           cleanupLegacyIdbAsync();
           return existing;

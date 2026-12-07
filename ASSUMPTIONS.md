@@ -397,6 +397,18 @@
 
 ---
 
+## Docs Sync: PRODUCT.md & DESIGN.md (2026-12-07)
+
+- `PRODUCT.md` brought in line with `AGENTS.md` §15–§16: it previously still described the pre-CR1 model (3-player games, the 27-player ladder, `localStorage`, and "no quiz"). It now covers groups plus 1v1 knockouts plus the 1v1v1 Final, the 720-player procedural seed, IndexedDB, the command pipeline and invariants, player privacy, avatars, and the Registration Quiz demo.
+- `DESIGN.md` fixes: knockout bracket nodes are 1v1 (2 players, with TBD and BYE nodes and a zoomable 256-slot bracket), a new Group card component, score deltas match Scorer v2 (+1 / −1 / −2), the "how it works" steps include the quiz, the big screen has 2 or 3 panels, admin is built for scale, a new Registration quiz page direction, and the avatars rule now covers photo upload plus the 24-avatar 3D library.
+- No product or behavior change; documentation only.
+
+## Quiz Window Auto-Extend for Pitch Deployments (2026-12-07)
+
+- **Problem:** each browser stamps the quiz window when it first seeds IndexedDB (closes 5 days later), so the client testing the Vercel deployment found the quiz closed.
+- **Fix:** the default window now closes **30 days** after seeding (the "Open now" and "Upcoming" presets use 30 days too). `refreshExpiredDemoQuizWindow()` (`src/lib/seed/quizSeed.ts`) runs when a stored snapshot loads. If the window has expired, it moves only `windowEndsAt` forward 30 days, so seeded attempts stay inside the window. It skips this when the latest `quiz.settingsUpdate` audit entry saved an already-past close time (the Super Admin's deliberate "Closed" preset for rank reveal).
+- Demo-only behavior; production enforces the window server-side (see `TODO.md`).
+
 ## To Confirm With Client
 
 > Consolidated list of every remaining product, rules, or branding ambiguity from Phases 1–9 and Change Request 1 (`v0.1.1-client-feedback-1`). Every item below currently runs with a clean, documented, editable default — confirm each with the client before locking production launch rules.

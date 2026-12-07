@@ -18,14 +18,18 @@ import {
 
 export const DEFAULT_QUIZ_APPLICANT_COUNT = 1200;
 
+/** How long the demo quiz window stays open from "now" (default seed + "Open now" preset). */
+export const DEMO_QUIZ_WINDOW_OPEN_DAYS = 30;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
 /**
  * Default Quiz Settings (AGENTS.md §16.1):
- * - Opens 48 hours ago, closes 5 days from now so the demo is playable out of the box.
+ * - Opens 48 hours ago, closes 30 days from now so the demo is playable out of the box.
  * - Top-N cutoff follows tournament `totalPlayers` (720) by default.
  */
 export function createDefaultQuizSettings(nowMs: number = Date.now()): QuizSettings {
   const startMs = nowMs - 48 * 60 * 60 * 1000;
-  const endMs = nowMs + 5 * 24 * 60 * 60 * 1000;
+  const endMs = nowMs + DEMO_QUIZ_WINDOW_OPEN_DAYS * DAY_MS;
   return {
     questionsPerAttempt: 20,
     secondsPerQuestion: 10,
@@ -37,6 +41,48 @@ export function createDefaultQuizSettings(nowMs: number = Date.now()): QuizSetti
     showRankImmediately: false,
     retakePolicy: 'single_attempt',
     demoVerificationCode: '123456',
+  };
+}
+
+/**
+ * Demo-only: browsers keep the quiz window that was stamped when they first seeded
+ * IndexedDB, so a long-lived pitch deployment eventually shows the quiz as "closed".
+ * When the stored window has expired, push the close time forward again — unless a
+ * Super Admin deliberately closed it (latest `quiz.settingsUpdate` saved an end time
+ * that was already in the past, e.g. the "Closed" preset used to reveal ranks).
+ * Only `windowEndsAt` moves, so seeded attempt timestamps stay inside the window.
+ * Returns the refreshed settings, or `null` when nothing should change.
+ */
+export function refreshExpiredDemoQuizWindow(
+  settings: QuizSettings,
+  auditEntries: ReadonlyArray<{
+    action: string;
+    createdAt: string;
+    after?: Record<string, unknown> | null;
+  }>,
+  nowMs: number = Date.now()
+): QuizSettings | null {
+  const endMs = Date.parse(settings.windowEndsAt);
+  if (Number.isFinite(endMs) && endMs > nowMs) return null;
+
+  let latestUpdate: (typeof auditEntries)[number] | undefined;
+  for (const entry of auditEntries) {
+    if (entry.action !== 'quiz.settingsUpdate') continue;
+    if (!latestUpdate || Date.parse(entry.createdAt) > Date.parse(latestUpdate.createdAt)) {
+      latestUpdate = entry;
+    }
+  }
+  if (latestUpdate) {
+    const savedEnd = Date.parse(String(latestUpdate.after?.windowEndsAt ?? ''));
+    const savedAt = Date.parse(latestUpdate.createdAt);
+    if (Number.isFinite(savedEnd) && Number.isFinite(savedAt) && savedEnd <= savedAt) {
+      return null; // Admin explicitly closed the window — respect it.
+    }
+  }
+
+  return {
+    ...settings,
+    windowEndsAt: new Date(nowMs + DEMO_QUIZ_WINDOW_OPEN_DAYS * DAY_MS).toISOString(),
   };
 }
 

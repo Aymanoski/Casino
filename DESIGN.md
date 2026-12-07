@@ -141,7 +141,7 @@ Load via `next/font` (Google Fonts). Rules:
 
 **Player panel:** generated avatar in a thick outlined ring, name, nickname in muted text, big score in gold display type, rank pill, and a "BUZZED" state (gold glow ring with pulse). Selected player = blue ring.
 
-**Scoreboard row:** rank chip, avatar, name, score with animated counter, floating delta (+10 in green with a plus icon, −5 in maroon with a minus icon).
+**Scoreboard row:** rank chip, avatar, name, score with animated counter, floating delta (+1 in green with a plus icon, −1 or −2 in maroon with a minus icon or the matching card icon).
 
 **Timer:** large numeric with a circular progress ring: gold on Stage, red on Paper. Last 5 seconds: pulse and a white flash border.
 
@@ -159,7 +159,9 @@ Load via `next/font` (Google Fonts). Rules:
 
 **Judge help card (player upcoming match view):** friendly sticker card with the table number in big casino-chip numerals and a "Need help finding your table?" call-the-judge button.
 
-**Bracket:** connected nodes with thick lines, each game node a mini sticker card with 3 players, winners highlighted in gold, live node pulsing, Marwan's final node a distinct "boss" node with marquee bulbs and the golden seat.
+**Bracket:** connected nodes with thick lines, each knockout node a mini sticker card with 2 players (1v1), winners highlighted in gold, live node pulsing. Unresolved slots show TBD placeholders ("Winner of Group 7") and byes show a clear BYE node. The bracket is zoomable and pannable, with a current-round focus (it scales to a 256-slot bracket). Marwan's final node is a distinct "boss" node with 3 seats (two finalists plus the golden seat), marquee bulbs and the golden seat.
+
+**Group card:** sticker card per group (Group N) with its 3 players (A, B, C), group points, points difference and card counts, the qualifier highlighted in gold, and its 1v1 round-robin matches listed with status chips.
 
 **Tables (admin):** Paper theme, compact, sticky headers, zebra with `--white`/`--paper-2`, row hover tint, sortable, searchable, empty states with a playful original illustration (dice or a card).
 
@@ -186,7 +188,7 @@ Load via `next/font` (Google Fonts). Rules:
 Section order:
 1. **Hero (Stage):** red sunburst, giant gold outlined headline (e.g. "The Final. Two Finalists. One Marwan Serry." with an Arabic counterpart), countdown to the final (placeholder date), a premium card with 3 seats (two finalist seats and a golden seat with "Marwan Serry", name only, no photo), floating dice and cards, subtle lanterns. Primary CTA "See the live demo", secondary "Sponsor the final".
 2. **Live demo (Paper or split):** an embedded interactive mini scorer console and mini big screen that actually work on the page. This is the wow moment.
-3. **How the tournament works (Stage):** 4 steps as casino-chip markers (Players enter, Groups of 3, Knockouts, The Final with Marwan) with the bracket preview.
+3. **How the tournament works (Stage):** 4 steps as casino-chip markers (Players qualify through the quiz, Groups of 3 playing 1v1 round-robin, 1v1 Knockouts, The Final with Marwan) with the bracket preview. Keep it general: no upcoming match segment details.
 4. **The segments (Paper):** a card grid of the segments grouped by category with colored chips and icons.
 5. **Platform features (Stage or Paper):** roles, scorer console, big screen, results feed, audit log. Short and visual.
 6. **Sponsor tiers (Paper):** 3 to 4 sticker cards (Presenting Partner, Final Night Partner, Segment Partner, Community Partner) with benefits and "Contact us" instead of prices. Placeholders.
@@ -197,15 +199,18 @@ Footer with language toggle and placeholder contact details.
 Deep maroon background, white text, gold and blue actions, high contrast, big touch targets, minimal decoration. Priority: speed and zero mistakes. Two large player panels for 1v1 matches (three for the Grand Final with Marwan Serry), one obvious selected state (white-buffered blue ring), exact 4 scoring buttons (+1, −1, Yellow card −1, Red card −2), original SVG yellow/red card counters, Contact button, Mark Absent flow, undo always visible, no distracting animation.
 
 ### Big screen (Stage)
-Maximum drama: red sunburst, huge numerals, gold outlined segment title in both languages, marquee border, legible from 10 meters.
+Maximum drama: red sunburst, huge numerals, gold outlined segment title in both languages, marquee border, legible from 10 meters. Two player panels for 1v1 matches; three in Final mode with Marwan Serry centered (name only, no photo) between the two finalists. Card badges and the "buzzed first" highlight stay readable from the back of the venue.
 
 ### Admin (Paper)
-Calm, dense, data first. Red sidebar, white content, sticker look only on primary actions and key stat chips. Dashboard with live-game cards, key numbers in casino chips and a recent results feed.
+Calm, dense, data first. Red sidebar, white content, sticker look only on primary actions and key stat chips. Dashboard with live-match cards, key numbers in casino chips and a recent results feed. Built for 720 players and about 1,000 matches: virtualized tables, search, filters, and group and match jump-to. The Impact Preview and Consistency check use clear warning styling (blue for info, maroon for destructive) and never hide what will change.
+
+### Registration quiz (`/quiz/*`)
+Phone-first and Arabic-first (RTL by default, EN toggle always reachable), with a persistent "DEMO MODE" pill on every quiz route. Landing, rules and results use the Paper theme with Stage hero accents. **Play (Stage):** a huge circular gold-on-crimson countdown ring (whole seconds 10 → 0; pulse and white flash border in the last 3 seconds, reduced-motion safe), progress through 20, four large thumb-friendly answer buttons (keys `1`–`4` on desktop), a neutral "answer recorded" confirmation that never reveals right or wrong, and a clear timeout state. Quiz admin screens follow the Admin (Paper) direction.
 
 ## 9. Imagery and icons
 
 - No photos of real people. No stock casino photos. **No real show logo, lettering or artwork.**
-- Avatars: generated geometric patterns or initials in thick outlined rings.
+- Avatars: the player's own uploaded photo (square crop, at most about 300KB) or a fallback from the original 24-avatar 3D-style library (assigned by player id, changeable), always in thick outlined rings. Never real people or celebrity likenesses; Marwan Serry is shown by name only.
 - Icons: Lucide, 1.75px stroke, in ink, white or gold. Custom original SVG for dice, cards, chips, swirls, lantern and crescent.
 - Illustrations: bold, flat, sticker-style with thick maroon outlines.
 

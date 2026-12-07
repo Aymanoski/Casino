@@ -31,6 +31,7 @@ import {
   createSeededQuizBundle,
   createSeededQuizQuestions,
   DEFAULT_QUIZ_APPLICANT_COUNT,
+  refreshExpiredDemoQuizWindow,
 } from './quizSeed';
 
 export const SEED_VERSION = 4;
@@ -1421,6 +1422,7 @@ export {
   createSeededQuizBundle,
   createSeededQuizQuestions,
   DEFAULT_QUIZ_APPLICANT_COUNT,
+  refreshExpiredDemoQuizWindow,
 };
 
 /**
