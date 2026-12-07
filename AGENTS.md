@@ -117,7 +117,7 @@ A **code-only** knowledge graph lives in `graphify-out/` (`.md`, `.txt` and `.sv
 
 Use it only when it is the cheaper path:
 - **Use the graph** when you don't know where something lives or how code connects across files: `graphify def NAME`, `graphify callers NAME` / `callees NAME` (`--depth 3` for transitive), `graphify importers FILE`, `graphify tests NAME`, `graphify outline FILE`, `graphify chain FROM TO`, `graphify path "<A>" "<B>"`, or `graphify query "<question>"` for a broad feature question. Then read only the lines it points to.
-- **Skip the graph** when you already know the file or line, when the task names the file, or for a precise text search (use grep). Never run a graph query just to confirm what you already know.
+- **Skip the graph** when you already know the file or line, when the task names the file, or for a precise text search (use grep), including multi-file traces where each hop's name is visible in the code you just read: grep the next name instead. Never run a graph query just to confirm what you already know.
 - **Docs are not in the graph.** Read `AGENTS.md`, `docs/SPEC.md`, `DESIGN.md`, `ASSUMPTIONS.md`, `TODO.md` and `PRODUCT.md` directly, and only the section you need.
 - Read `graphify-out/GRAPH_REPORT.md` only for a broad architecture review.
 - Never run a full `/graphify` build or a doc `--update` (paid AI extraction) unless the user asks.
