@@ -113,16 +113,12 @@ Segments: 16 original bilingual segments in 5 categories (list in SPEC §7). Wri
 
 ## graphify
 
-This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+A **code-only** knowledge graph lives in `graphify-out/` (`.md`, `.txt` and `.svg` are excluded by `.graphifyignore`). The git post-commit hook rebuilds it for free; for uncommitted code changes, `graphify update .` refreshes it (AST only, no API cost).
 
-**This graph is code-only** (see `.graphifyignore`): `.md`, `.txt` and `.svg` files are not in it. Read docs (`AGENTS.md`, `docs/SPEC.md`, `DESIGN.md`, `ASSUMPTIONS.md`, `TODO.md`, `PRODUCT.md`) directly, and only the section you need. Use the graph for code questions.
-
-When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
-
-Rules:
-- When graphify-out/graph.json exists, use the graph before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. For a precise structural lookup, run a terse `file:line` command — `graphify def NAME`, `graphify callers NAME` / `graphify callees NAME` (add `--depth 3` for callers of callers), `graphify chain FROM TO`, `graphify importers FILE`, `graphify tests NAME`, or `graphify outline FILE`; `callers` already cross-checks with rg, so do not grep again to confirm. Use `graphify query "<question>"` for a broad question about how a feature spans files. Read raw files only for the lines these commands point to. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
-- Dirty graphify-out/ files are expected after hooks or incremental updates; dirty graph files are not a reason to skip graphify. Only skip graphify if the task is about stale or incorrect graph output, or the user explicitly says not to use it.
-- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
-- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
-- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
-- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+Use it only when it is the cheaper path:
+- **Use the graph** when you don't know where something lives or how code connects across files: `graphify def NAME`, `graphify callers NAME` / `callees NAME` (`--depth 3` for transitive), `graphify importers FILE`, `graphify tests NAME`, `graphify outline FILE`, `graphify chain FROM TO`, `graphify path "<A>" "<B>"`, or `graphify query "<question>"` for a broad feature question. Then read only the lines it points to.
+- **Skip the graph** when you already know the file or line, when the task names the file, or for a precise text search (use grep). Never run a graph query just to confirm what you already know.
+- **Docs are not in the graph.** Read `AGENTS.md`, `docs/SPEC.md`, `DESIGN.md`, `ASSUMPTIONS.md`, `TODO.md` and `PRODUCT.md` directly, and only the section you need.
+- Read `graphify-out/GRAPH_REPORT.md` only for a broad architecture review.
+- Never run a full `/graphify` build or a doc `--update` (paid AI extraction) unless the user asks.
+- When the user types `/graphify`, use the installed graphify skill.
