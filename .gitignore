@@ -9,7 +9,6 @@
 !.yarn/releases
 !.yarn/versions
 .agents/
-graphify-out/
 
 # testing
 /coverage

@@ -447,3 +447,8 @@
 
 
 
+
+## graphify Removed (2026-12-07)
+
+- The whole graphify setup was removed: git hooks, merge driver, `.gitattributes`, `.graphifyignore`, `graphify-out/`, the AGENTS.md section, the global skill and the CLI. The entry above is kept as history.
+- **Why:** tested on this repo, it saved little over grep. `def` worked, but `query` missed 2 of 6 questions, `outline` mixed up the 17 files named `index.ts`, and the core commands in `src/lib/commands/index.ts` were missing from the graph. The skill could also load about 14k tokens unasked, so it wasn't worth its fixed cost per session.
