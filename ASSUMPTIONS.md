@@ -409,6 +409,12 @@
 - **Fix:** the default window now closes **30 days** after seeding (the "Open now" and "Upcoming" presets use 30 days too). `refreshExpiredDemoQuizWindow()` (`src/lib/seed/quizSeed.ts`) runs when a stored snapshot loads. If the window has expired, it moves only `windowEndsAt` forward 30 days, so seeded attempts stay inside the window. It skips this when the latest `quiz.settingsUpdate` audit entry saved an already-past close time (the Super Admin's deliberate "Closed" preset for rank reveal).
 - Demo-only behavior; production enforces the window server-side (see `TODO.md`).
 
+## AGENTS.md Condensed; Full Spec Moved to docs/SPEC.md (2026-12-07)
+
+- `AGENTS.md` loads into every agent session, and at about 53 KB (roughly 13k tokens) it was the largest fixed token cost. It was mostly superseded history, since §15 and §16 overrode §2–§14.
+- The full original text moved word for word to `docs/SPEC.md` with **unchanged section numbers**, so existing "AGENTS.md §N" references in code and docs resolve there.
+- `AGENTS.md` is now about 16 KB (roughly 4k tokens) and states only the current rules: format, scoring, roles, data architecture, quiz, routes, legal, work rules, responsive matrix, and graphify. No rule was dropped; detail is one hop away in SPEC.
+
 ## To Confirm With Client
 
 > Consolidated list of every remaining product, rules, or branding ambiguity from Phases 1–9 and Change Request 1 (`v0.1.1-client-feedback-1`). Every item below currently runs with a clean, documented, editable default — confirm each with the client before locking production launch rules.
