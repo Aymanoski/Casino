@@ -415,6 +415,12 @@
 - The full original text moved word for word to `docs/SPEC.md` with **unchanged section numbers**, so existing "AGENTS.md §N" references in code and docs resolve there.
 - `AGENTS.md` is now about 16 KB (roughly 4k tokens) and states only the current rules: format, scoring, roles, data architecture, quiz, routes, legal, work rules, responsive matrix, and graphify. No rule was dropped; detail is one hop away in SPEC.
 
+## graphify Knowledge Graph Is Code-Only (2026-12-07)
+
+- `.graphifyignore` excludes `.agent/`, `.agents/`, `graphify-out/`, and all `*.md`, `*.mdx`, `*.txt`, `*.svg`.
+- **Why:** code is graphed for free by the AST parser and refreshed by the git post-commit hook. Docs need paid AI extraction (about 150–200k tokens per pass) and change every phase, so a doc layer would either cost a lot or go stale. Docs are always read directly instead.
+- **Trade-off:** no doc-to-code links and no automatic contradiction-spotting between docs. For an occasional full pass (for example before a client milestone), remove the doc lines from `.graphifyignore` and run `/graphify . --update`.
+
 ## To Confirm With Client
 
 > Consolidated list of every remaining product, rules, or branding ambiguity from Phases 1–9 and Change Request 1 (`v0.1.1-client-feedback-1`). Every item below currently runs with a clean, documented, editable default — confirm each with the client before locking production launch rules.

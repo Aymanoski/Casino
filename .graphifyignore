@@ -2,3 +2,11 @@
 .agent/
 .agents/
 graphify-out/
+
+# Code-only graph (2026-12-07): docs and images are read directly, not graphed,
+# so the graph never holds a stale copy of them. Remove these lines and run
+# /graphify . --update for an occasional full doc pass.
+*.md
+*.mdx
+*.txt
+*.svg

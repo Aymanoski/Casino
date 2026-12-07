@@ -115,6 +115,8 @@ Segments: 16 original bilingual segments in 5 categories (list in SPEC §7). Wri
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
 
+**This graph is code-only** (see `.graphifyignore`): `.md`, `.txt` and `.svg` files are not in it. Read docs (`AGENTS.md`, `docs/SPEC.md`, `DESIGN.md`, `ASSUMPTIONS.md`, `TODO.md`, `PRODUCT.md`) directly, and only the section you need. Use the graph for code questions.
+
 When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
 
 Rules:
