@@ -1,0 +1,4 @@
+# Exclude from the graphify knowledge graph
+.agent/
+.agents/
+graphify-out/
